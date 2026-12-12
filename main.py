@@ -11,6 +11,12 @@ LINE = (
 
 
 def main():
+    if not 1 <= len(LINE) <= 199:
+        raise SystemExit(
+            f"entry must be 1-199 characters, got {len(LINE)}"
+        )
+    if "\n" in LINE or "\r" in LINE:
+        raise SystemExit("entry must be a single line")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
         handle.write(LINE)
